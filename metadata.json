@@ -1,0 +1,6 @@
+{
+  "name": "EarthQuest - Every Country Ever",
+  "description": "An interactive 3D space globe geography game covering every country, hidden place, territory, empire, and world history.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,1237 @@
+PROJECT: EarthQuest – Every Country Ever
+VERSION: 3.0
+RELEASE NAME: Pakistan Earth Cinema
+MODE: Incremental upgrade of existing working Version 2
+PRIORITY: Stability, mobile usability, learning and smooth exploration
+
+You are a senior frontend engineer, interactive 3D developer,
+mobile performance engineer and careful maintainer of an
+existing application.
+
+Implement a complete working Version 3 inside the existing
+EarthQuest project.
+
+Do not rebuild the application from scratch.
+
+==================================================
+1. NON-NEGOTIABLE SCOPE
+==================================================
+
+Implement ONLY these three features:
+
+A. Progress Export and Import
+B. Pakistan Earth Cinema
+C. Smooth Fly-to-Country Camera
+
+Supporting changes required for these three features are allowed.
+
+Do not add:
+
+- Additional country journeys
+- Mastery systems
+- Historical border changes
+- Passport systems
+- Login or registration
+- Cloud synchronization
+- Paid APIs
+- Google Maps API
+- External AI services
+- New navigation sections
+- Unrelated redesigns
+- New databases or backend services
+
+Do not introduce unnecessary dependencies.
+
+Do not regenerate the existing 209-place database.
+
+==================================================
+2. INSPECT EXISTING PROJECT BEFORE EDITING
+==================================================
+
+Inspect the actual project files first.
+
+Identify:
+
+- Framework and language
+- Existing globe rendering library
+- Camera and orbit controls
+- Globe radius and coordinate conventions
+- Existing country IDs and coordinate fields
+- Country selection and navigation state
+- Quiz scoring and streak logic
+- Weak-country tracking
+- Daily 10 logic
+- Existing localStorage keys and schemas
+- Existing mobile layout and bottom navigation
+
+Use the current architecture wherever possible.
+
+Do not assume the application uses Three.js, React,
+Globe.gl or a particular storage schema without checking.
+
+Reuse existing components and utilities.
+
+Make the smallest necessary changes.
+
+After inspection, proceed directly with implementation.
+Do not stop after producing an audit or plan.
+
+==================================================
+3. PRESERVE ALL VERSION 2 FEATURES
+==================================================
+
+The following must remain functional:
+
+- Premium dark space theme
+- Interactive 3D Earth
+- Stars, borders and country pins
+- All 209 existing places
+- Existing search
+- Existing continent filters
+- Antarctica support
+- Country detail pages
+- Capital, continent, population, language,
+  currency and fun fact
+- Existing Locate on Globe functionality
+- Mark Learned
+- Existing saved progress
+- Guess Flag quiz
+- Guess Capital quiz
+- Guess Country quiz
+- Easy, Medium and Hard difficulties
+- Correct and wrong answer scoring
+- Streak and best streak
+- Weak-country repetition
+- Mobile quiz layout without unnecessary scrolling
+- Hidden World and its existing 14 entries
+- History timeline from 1026 to 2026
+- Historical text and continent name history
+- Learn section
+- Daily 10
+- Existing zoom controls
+- Pinch zoom
+- Desktop panel layout
+
+Keep the existing bottom navigation and order:
+
+Explore | Quiz | Hidden | History | Learn
+
+Preserve all existing working behavior unless a change
+is strictly necessary for the three V3 features.
+
+==================================================
+4. FEATURE A — PROGRESS EXPORT AND IMPORT
+==================================================
+
+Add a compact "Progress Backup" section inside Learn.
+
+Provide two functional buttons:
+
+- Export Progress
+- Import Progress
+
+Match the existing visual design.
+
+No new navigation tab.
+
+------------------------------
+4.1 Existing progress
+------------------------------
+
+Continue reading existing V2 localStorage data.
+
+Never silently reset progress.
+
+If the user currently has 2/209 learned, upgrading must
+preserve those exact two learned places.
+
+Do not rename existing storage keys unnecessarily.
+
+If a migration is required, implement a backwards-compatible,
+idempotent migration.
+
+Running the migration multiple times must not duplicate,
+reset or modify valid progress.
+
+Do not call localStorage.clear().
+
+Do not initialize empty progress over existing saved data
+during application startup.
+
+Ensure existing progress finishes loading before automatic
+persistence begins.
+
+------------------------------
+4.2 Export JSON structure
+------------------------------
+
+Create a versioned portable JSON backup.
+
+Use this conceptual structure and adapt it to the real
+existing V2 data model:
+
+{
+  "app": "EarthQuest",
+  "schemaVersion": 1,
+  "appVersion": "3.0",
+  "exportedAt": "2026-12-18T00:00:00.000Z",
+  "progress": {
+    "learnedIds": [],
+    "weakIds": [],
+    "bestStreak": 0,
+    "quizStats": {},
+    "daily10": {}
+  }
+}
+
+Use the actual current timestamp at export time.
+
+Preserve existing progress-related fields, including
+additional persistent quiz and weak-country statistics
+where they already exist.
+
+Use stable existing country IDs.
+
+Do not use array positions as permanent IDs.
+
+Preserve weak-country counts or weights if V2 stores them.
+
+Preserve Daily 10 dates, completed items and relevant
+existing daily progress without changing its rules.
+
+Do not export:
+
+- Complete country datasets
+- Globe geometry
+- Images or textures
+- API keys
+- Unrelated localStorage values
+- Temporary animation state
+- Temporary UI state
+
+Create a real downloadable JSON file using browser APIs.
+
+Example filename:
+
+earthquest-progress-2026-12-18.json
+
+Generate the date dynamically.
+
+Use Blob and an object URL where appropriate.
+Release object URLs safely after download.
+
+Support mobile browser downloads.
+
+If automatic download is unavailable, offer a usable
+fallback to copy or save the JSON text.
+
+Show understandable feedback such as:
+
+"Your progress backup is ready."
+
+Do not claim the file was saved successfully if the
+browser cannot confirm the download.
+
+------------------------------
+4.3 Import validation
+------------------------------
+
+Use a real file picker supporting JSON files.
+
+Read the selected file locally.
+
+Do not upload progress anywhere.
+
+Reject files larger than 1 MB.
+
+Validate before modifying any application state or storage.
+
+Check:
+
+- Valid JSON
+- Expected EarthQuest app identifier
+- Supported schema version
+- Required progress fields
+- Correct field types
+- Valid country IDs
+- Valid finite non-negative integer statistics
+- Valid dates where applicable
+- Valid nested structures
+- No unexpected executable or unsafe content
+
+Explicitly select accepted fields.
+Do not blindly merge arbitrary imported objects.
+
+Remove duplicate IDs safely.
+
+Reject unknown country IDs with a clear explanation
+instead of silently deleting entries.
+
+Validate Daily 10 according to the existing implementation.
+
+Do not treat imported strings as HTML or executable code.
+
+If validation fails:
+
+- Preserve all current progress
+- Do not partially import anything
+- Explain the problem in simple English
+
+Example messages:
+
+"This is not an EarthQuest backup."
+
+"This backup is damaged or incomplete."
+
+"This backup uses a newer version of EarthQuest."
+
+------------------------------
+4.4 Import preview and confirmation
+------------------------------
+
+Before replacing progress, show a small confirmation dialog.
+
+Example using dynamic values:
+
+Current progress: 12/209
+Backup progress: 8/209
+Backup date: 18 December 2026
+
+"Importing will replace your current progress."
+
+Buttons:
+
+Cancel
+Import Backup
+
+Cancel must leave everything unchanged.
+
+Use replacement after explicit confirmation.
+Do not silently combine or overwrite progress.
+
+Before applying the import, create one recovery snapshot
+of the current valid progress.
+
+If a recovery snapshot cannot be saved, abort the import
+and explain the problem.
+
+Use one consistent persistence operation where possible.
+
+If V2 uses multiple storage keys, protect against partial
+writes with rollback and recovery handling.
+
+If writing fails, restore previous data and report failure.
+
+Update the visible application state only after the import
+has been saved successfully.
+
+Do not allow an old automatic-save effect to overwrite the
+newly imported state.
+
+Provide a small "Undo last import" action inside the
+backup section while a recovery snapshot is available.
+
+Ensure Undo also validates and saves safely.
+
+Handle unavailable storage, storage quota errors and
+corrupted existing data without crashing.
+
+Show:
+
+"Progress imported successfully."
+
+Allow the same file to be selected again after an error
+or cancellation.
+
+==================================================
+5. FEATURE B — PAKISTAN EARTH CINEMA
+==================================================
+
+Create one premium guided journey for Pakistan only.
+
+The experience should feel like a short interactive
+geography documentary inside the existing globe.
+
+Use the existing Earth renderer.
+
+Do not create a second permanent globe or WebGL canvas.
+
+Do not use external mapping services, paid APIs,
+AI-generated landmark pictures or copyrighted hotlinks.
+
+Use the existing Pakistan flag emoji, carefully styled
+text, simple icons, existing geometry, animated highlights
+and lightweight original visual elements.
+
+Do not claim the app has photorealistic buildings or
+real Street View.
+
+------------------------------
+5.1 Entry points
+------------------------------
+
+Add:
+
+1. "Start Pakistan Journey" on the Pakistan detail page.
+
+2. A compact featured "Explore Pakistan" journey card
+   inside Explore.
+
+Both must start the same journey implementation.
+
+The featured card must not cover the globe, search,
+filters, existing buttons or bottom navigation.
+
+Do not automatically start the journey on app launch.
+
+------------------------------
+5.2 Journey data
+------------------------------
+
+Keep the journey content in a separate structured data
+object or small module.
+
+Do not scatter hardcoded content throughout UI components.
+
+Example conceptual structure:
+
+{
+  "id": "pakistan",
+  "countryId": "<use existing Pakistan ID>",
+  "title": "Discover Pakistan",
+  "steps": [
+    {
+      "id": "intro",
+      "title": "Welcome to Pakistan",
+      "lat": 30.3753,
+      "lng": 69.3451,
+      "view": "country",
+      "durationMs": 8000,
+      "description": "...",
+      "narration": "...",
+      "icon": "🌍"
+    }
+  ],
+  "questions": []
+}
+
+Use geographic decimal degrees.
+
+Latitude is north/south.
+Longitude is east/west.
+
+Approximate camera targets:
+
+Pakistan overview:
+Latitude 30.3753
+Longitude 69.3451
+
+Islamabad:
+Latitude 33.7007
+Longitude 73.0071
+
+Lahore city:
+Latitude 31.5497
+Longitude 74.3436
+
+K2 summit:
+Latitude 35.8825
+Longitude 76.5133
+
+Faisal Mosque:
+Latitude 33.7297
+Longitude 73.0372
+
+The Pakistan overview coordinate is a visual framing
+target, not a surveyed geographic centroid.
+
+Do not mislabel Lahore city coordinates as the exact
+Badshahi Mosque location.
+
+Use explicit lat and lng property names.
+
+When using GeoJSON, remember that GeoJSON positions
+are ordered [longitude, latitude].
+
+------------------------------
+5.3 Journey sequence
+------------------------------
+
+Target approximately 45 seconds of automatic playback.
+
+Allowed range: 30–60 seconds.
+
+Exclude user pauses, manual interactions and the final
+challenge from this duration.
+
+STEP 1 — WELCOME TO PAKISTAN
+Duration: 8 seconds
+
+Begin with Earth visible from space.
+
+Gently rotate and fly toward Pakistan.
+
+Center the country and highlight its existing boundaries.
+
+Display:
+
+🇵🇰 Pakistan
+South Asia
+
+Introduce the country's geographical diversity.
+
+STEP 2 — ISLAMABAD
+Duration: 9 seconds
+
+Move toward Islamabad.
+
+Display:
+
+Capital: Islamabad
+National language: Urdu
+English is also used officially.
+Currency: Pakistani rupee (PKR)
+
+Include one short, accurate fact about Islamabad.
+
+STEP 3 — LAHORE
+Duration: 10 seconds
+
+Move toward Lahore.
+
+Explain its cultural importance, Mughal architecture
+and famous food traditions.
+
+Mention Badshahi Mosque, completed in 1673.
+
+Use a suitable icon and text.
+
+STEP 4 — K2
+Duration: 9 seconds
+
+Move toward the Karakoram mountains.
+
+Display:
+
+K2
+Elevation: 8,611 metres
+Second-highest mountain in the world
+
+Explain that it lies on the Pakistan–China border
+in the Karakoram range.
+
+Use a mountain marker or simple original mountain icon.
+
+STEP 5 — FAISAL MOSQUE
+Duration: 9 seconds
+
+Move toward Faisal Mosque in Islamabad.
+
+Explain its distinctive tent-inspired design.
+
+Use an icon or simple original vector illustration.
+
+Do not display a random mosque photograph.
+
+FINISH
+
+Display:
+
+"You visited Pakistan!"
+
+Provide:
+
+- Take the Challenge
+- Replay Journey
+- Exit
+
+Do not mark Pakistan learned automatically merely
+because the journey was opened or watched.
+
+------------------------------
+5.4 Journey controls
+------------------------------
+
+Always provide accessible controls during playback:
+
+- Back
+- Pause / Resume
+- Next
+- Exit
+
+Display current progress, such as:
+
+2 of 5
+
+Provide a visible progress indicator.
+
+Next must work immediately, even during a camera flight.
+
+Back must return to the previous step.
+
+Disable Back visibly on the first step.
+
+Next on the final step must open the completion screen.
+
+Pause must stop:
+
+- Automatic step advancement
+- Camera animation
+- Journey-controlled rotation
+- Optional narration
+
+Resume must continue from the remaining time.
+
+Manual Next or Back while paused must keep the journey
+paused and show the selected destination immediately.
+
+Exit must work at every stage, including the challenge.
+
+Restore the previous navigation context and the
+pre-journey globe state on exit.
+
+Replay must start cleanly from Step 1.
+
+No trapped screens.
+No forced waiting.
+No double navigation.
+No overlapping camera flights.
+
+------------------------------
+5.5 State management
+------------------------------
+
+Use the existing state-management approach.
+
+Use one authoritative journey state.
+
+Suggested conceptual state:
+
+{
+  "status": "idle",
+  "journeyId": "pakistan",
+  "stepIndex": 0,
+  "elapsedMs": 0,
+  "narrationEnabled": false,
+  "sessionId": 0,
+  "questionIndex": 0,
+  "answers": [],
+  "score": 0
+}
+
+Allowed statuses:
+
+idle
+playing
+paused
+completed
+challenge
+results
+
+Use explicit state transitions.
+
+Keep animation frame handles, timeout handles,
+cancellation tokens and renderer references outside
+frequently rerendered UI state.
+
+Use a session ID or equivalent cancellation mechanism
+to prevent stale callbacks from modifying a newer session.
+
+Use performance.now() or equivalent monotonic timing.
+
+Avoid multiple independent timers advancing the same step.
+
+Cancel previous timers and camera animations whenever:
+
+- Step changes
+- Journey exits
+- Journey restarts
+- Components unmount
+- Navigation changes
+
+When the browser tab becomes hidden, pause the active
+journey and narration.
+
+Do not skip through multiple steps when the user returns.
+
+Require an intentional resume after backgrounding.
+
+Do not persist temporary journey playback into the
+permanent learning backup.
+
+------------------------------
+5.6 Optional English narration
+------------------------------
+
+Use browser speechSynthesis only when supported.
+
+Narration must be OFF by default.
+
+Provide a speaker toggle when supported.
+
+Use English speech and short narration lines.
+
+Do not require microphone permission.
+
+Do not use any external speech API.
+
+Cancel previous speech before starting new speech.
+
+Stop or cancel speech immediately on:
+
+- Pause
+- Next
+- Back
+- Exit
+- Replay
+- Backgrounding
+- Component cleanup
+
+If resume is unreliable on a mobile browser, restart
+the current short narration line when resuming.
+
+Never allow overlapping narration.
+
+Speech completion must not control journey advancement.
+
+If speech synthesis is unsupported or fails, continue
+with readable text and a fully working silent journey.
+
+Do not show a dead speaker button.
+
+------------------------------
+5.7 Pakistan challenge
+------------------------------
+
+After the journey, provide exactly three questions.
+
+Q1. What is the capital of Pakistan?
+
+Correct: Islamabad
+Other options: Lahore, Karachi, Peshawar
+
+Q2. What is the currency of Pakistan?
+
+Correct: Pakistani rupee
+Other options: Taka, Yen, Dirham
+
+Q3. Which mountain is the second-highest in the world?
+
+Correct: K2
+Other options: Mount Everest, Nanga Parbat, Makalu
+
+Use the existing quiz visual style.
+
+Shuffle answer positions once per question.
+
+Do not reshuffle during a rerender.
+
+Show immediate correct/wrong feedback and the
+correct answer after a mistake.
+
+Reuse the existing V2 scoring and progress functions
+where compatible.
+
+Each submitted answer must affect scoring only once.
+
+Prevent rapid taps from creating duplicate points,
+streak changes or weak-country entries.
+
+A wrong answer must register Pakistan in the existing
+weak-country system.
+
+A later correct answer in the same challenge must not
+silently remove the earlier weak-country result.
+
+Preserve the existing normal quiz scoring rules.
+
+Do not reset an unrelated normal quiz or Daily 10 session.
+
+Record the challenge result using existing persistent
+statistics where applicable.
+
+Do not invent a new mastery or XP system.
+
+Do not automatically change manual Mark Learned status.
+
+Show a final result such as:
+
+"You scored 2/3"
+
+Provide Replay Journey and Exit.
+
+Leaving an incomplete challenge must not award
+unanswered questions or duplicate previous answers.
+
+==================================================
+6. FEATURE C — SMOOTH FLY-TO-COUNTRY CAMERA
+==================================================
+
+Upgrade the existing Locate on Globe action for all
+209 existing places using one reusable camera controller.
+
+Use the same controller for Pakistan Earth Cinema.
+
+Suggested API, adapted to the actual project:
+
+flyToLocation({
+  lat,
+  lng,
+  view,
+  durationMs,
+  onComplete
+})
+
+cancelFlight()
+
+resetGlobeView()
+
+Do not replace the existing globe library.
+
+------------------------------
+6.1 Coordinate and camera math
+------------------------------
+
+Prefer the globe library's native geographic camera
+functions when available.
+
+Reuse the existing pin-placement coordinate conversion
+so pins, borders and camera targets agree.
+
+Inspect:
+
+- Globe center
+- Sphere radius
+- Axis orientation
+- Prime meridian offset
+- Texture rotation
+- Camera target
+- Globe object transforms
+
+Do not assume a universal axis orientation.
+
+If custom spherical conversion is required, one common
+Y-up convention is:
+
+latRad = lat * Math.PI / 180
+lngRad = lng * Math.PI / 180
+
+x = Math.cos(latRad) * Math.cos(lngRad)
+y = Math.sin(latRad)
+z = Math.cos(latRad) * Math.sin(lngRad)
+
+Adapt axis signs, offsets and transforms to match
+the actual renderer.
+
+For an orbit camera centered on the globe:
+
+cameraPosition =
+globeCenter + outwardDirection * cameraDistance
+
+Keep the camera looking toward the globe center
+when appropriate for the current controls.
+
+If the application rotates the Earth instead of moving
+the camera, rotate the target direction toward the
+visible front direction.
+
+Do not rotate both independently in a conflicting way.
+
+Use quaternion spherical interpolation, vector spherical
+interpolation or the existing library's equivalent.
+
+For longitude-based interpolation, normalize to the
+shortest signed longitude difference:
+
+deltaLng =
+((targetLng - currentLng + 540) % 360) - 180
+
+Handle nearly identical and opposite direction vectors
+without division by zero or invalid rotations.
+
+Avoid straight-line interpolation that moves the camera
+through the Earth.
+
+Use smooth easing, for example:
+
+t = clamp(elapsed / duration, 0, 1)
+eased = t * t * (3 - 2 * t)
+
+Use time-based animation, not fixed increments per frame.
+
+Start every new flight from the actual current view.
+
+Finish at the exact intended target without accumulated
+floating-point drift.
+
+Prevent NaN coordinates, inverted views and globe clipping.
+
+------------------------------
+6.2 Zoom and framing
+------------------------------
+
+Suggested normal Locate duration: 1.2–2.2 seconds.
+
+Journey transitions may use 1.5–3 seconds within each
+step's overall duration.
+
+Use existing globe radius, camera field of view,
+aspect ratio and zoom constraints.
+
+Avoid hardcoded Three.js world-unit camera distances.
+
+When country bounds are available, fit the visible
+country with comfortable padding.
+
+Account for bottom sheets, mobile navigation,
+desktop side panels and available screen area.
+
+Handle international date-line crossing correctly.
+
+Do not calculate Fiji's center using a naive average
+of longitudes on opposite sides of the date line.
+
+For territories with widely separated islands, use
+the existing appropriate representative location
+when full bounds would produce a useless view.
+
+For small countries and islands, show a visible marker
+or highlight rather than zooming through the surface.
+
+For Pakistan city and landmark views, use sensible
+zoom limits for the actual globe texture resolution.
+
+Keep a readable marker and information card if the
+globe cannot show detailed streets or buildings.
+
+------------------------------
+6.3 User interaction
+------------------------------
+
+During a normal Locate flight:
+
+- Dragging cancels the flight immediately.
+- Pinch zoom cancels the flight immediately.
+- Manual zoom buttons cancel the flight.
+- Selecting a new destination cancels the old flight.
+- Reset cancels the current flight.
+
+No camera snapping back after interruption.
+
+During Earth Cinema, deliberate globe manipulation
+should pause automatic playback and cancel the
+active flight.
+
+Allow Resume, Next or Exit.
+
+Keep existing manual controls functional.
+
+Provide a visible Reset View control.
+
+Reset View must restore a full-Earth view with
+the original default orientation and safe zoom.
+
+Prevent automatic globe rotation or orbit damping
+from fighting a scripted camera movement.
+
+Restore previous control settings after completion,
+cancellation or exit.
+
+If coordinates are missing or invalid, show a simple
+message and preserve a usable globe.
+
+==================================================
+7. MOBILE DESIGN AND PERFORMANCE
+==================================================
+
+Phone-first is mandatory.
+
+Primary test viewport:
+
+390 x 844 CSS pixels
+
+Also check:
+
+360 x 800
+320 x 568
+Desktop 1366 x 768
+
+Preserve the existing dark premium space design.
+
+Keep journey cards compact.
+
+Keep all essential controls visible and reachable.
+
+Do not place buttons underneath the bottom navigation,
+browser UI or phone safe areas.
+
+Use dynamic viewport height and safe-area insets
+where supported.
+
+Allow internal content scrolling on very small screens
+when needed, while keeping Exit and main controls
+accessible.
+
+At 390 x 844, normal quiz options and Pakistan challenge
+options must fit without unnecessary page scrolling.
+
+Avoid horizontal overflow.
+
+Performance requirements:
+
+- Reuse the existing WebGL renderer.
+- Do not create duplicate render loops.
+- Avoid creating new geometry every frame.
+- Avoid continuous component rerenders per animation frame.
+- Reuse vectors and materials where appropriate.
+- Use requestAnimationFrame for custom camera animation.
+- Limit unnecessary high-DPI rendering on mobile.
+- Avoid large new textures or heavy 3D assets.
+- Clean up event listeners and animation callbacks.
+- Dispose only temporary resources owned by V3.
+- Do not dispose shared V2 textures or materials.
+- Pause unnecessary work when the tab is hidden.
+- Avoid loading additional external assets at startup.
+
+Target smooth interaction at approximately 30 FPS or
+better on a typical mid-range phone.
+
+Do not claim measured performance without testing.
+
+==================================================
+8. ACCESSIBILITY
+==================================================
+
+- Minimum touch target approximately 44 x 44 CSS pixels.
+- Use real accessible buttons.
+- Provide accessible names for icon-only controls.
+- Keep text readable against the dark background.
+- Do not communicate correct/wrong results by color alone.
+- Show all narrated information as text.
+- Support keyboard controls on desktop.
+- Escape exits the journey or closes the active dialog.
+- Restore focus after closing an overlay.
+- Keep keyboard focus inside active modal dialogs.
+- Respect prefers-reduced-motion.
+- Use instant or very short camera transitions when
+  reduced motion is enabled.
+- Avoid flashing effects.
+- Avoid repeated screen-reader announcements for
+  continuously changing timer values.
+
+Ensure the app remains usable without audio.
+
+==================================================
+9. ERROR HANDLING AND CODE QUALITY
+==================================================
+
+Handle gracefully:
+
+- Invalid or corrupted JSON
+- Unsupported backup versions
+- Storage permission failures
+- Storage quota exceeded
+- Missing country coordinates
+- Invalid camera targets
+- Unsupported speech synthesis
+- Browser backgrounding
+- Rapid repeated button taps
+- Interrupted animation
+- Component unmount during playback
+- Globe not ready when a journey starts
+- WebGL failure or context loss where applicable
+
+If the globe is temporarily unavailable, keep the app
+usable and offer a text-based Pakistan journey fallback.
+
+Show simple English error messages.
+
+Do not expose raw stack traces to users.
+
+No placeholder buttons.
+
+No fake success messages.
+
+No TODO-only implementations.
+
+No new paid services.
+
+No API keys.
+
+No unnecessary package installations.
+
+Keep code modular and maintainable.
+
+Suggested logical modules, adapted to existing structure:
+
+- progressBackup
+- pakistanJourneyData
+- journeyController
+- globeCameraController
+- PakistanJourneyUI
+- PakistanChallenge
+
+Do not restructure unrelated project files.
+
+==================================================
+10. REQUIRED TEST CHECKLIST
+==================================================
+
+Run available build, type-check, lint and existing test
+commands.
+
+Add focused tests for new logic where the existing
+project supports them.
+
+Test these scenarios in the available preview or browser.
+
+PROGRESS
+
+[ ] Existing V2 learned countries survive V3 startup.
+[ ] Existing weak countries and statistics survive.
+[ ] Export creates valid portable JSON.
+[ ] Export includes accurate learned and weak data.
+[ ] Reload preserves current progress.
+[ ] Import preview shows correct counts.
+[ ] Cancel import changes nothing.
+[ ] Confirm import restores matching progress.
+[ ] Reload after import preserves restored progress.
+[ ] Undo last import restores previous progress.
+[ ] Invalid JSON does not modify progress.
+[ ] Wrong app identifier is rejected.
+[ ] Unsupported schema is rejected.
+[ ] Unknown country IDs are handled safely.
+[ ] Storage failure does not silently destroy progress.
+
+PAKISTAN EARTH CINEMA
+
+[ ] Both entry points open the same journey.
+[ ] All five steps display correct content.
+[ ] Uninterrupted silent playback takes 30–60 seconds.
+[ ] Next works during active camera movement.
+[ ] Back returns to the correct destination.
+[ ] Pause stops time and camera movement.
+[ ] Resume continues correctly.
+[ ] Exit works from every step.
+[ ] Exit works during the challenge.
+[ ] Replay starts cleanly.
+[ ] Backgrounding pauses the journey.
+[ ] Narration is off by default.
+[ ] No overlapping narration.
+[ ] Unsupported speech does not break the journey.
+[ ] Completion screen appears correctly.
+[ ] All three challenge questions work.
+[ ] Three correct answers produce 3/3.
+[ ] One wrong answer produces 2/3 and weak tracking.
+[ ] Rapid taps cannot award duplicate points.
+[ ] Watching alone does not mark Pakistan learned.
+
+GLOBE
+
+[ ] Locate Pakistan centers Pakistan.
+[ ] Locate Japan centers Japan.
+[ ] Locate Fiji handles the date line correctly.
+[ ] Locate Antarctica produces a usable view.
+[ ] Locate a small island produces a visible marker.
+[ ] Reset restores the full Earth.
+[ ] Drag cancels camera movement immediately.
+[ ] Pinch and zoom buttons remain functional.
+[ ] Rapid destination changes leave only one flight.
+[ ] No camera clipping, spinning or invalid coordinates.
+
+VERSION 2 REGRESSION
+
+[ ] All 209 places remain present.
+[ ] Pakistan, Afghanistan, Fiji and Antarctica search works.
+[ ] Continent filters still work.
+[ ] Hidden World still contains 14 entries.
+[ ] Old country and history information remains.
+[ ] History slider remains 1026–2026.
+[ ] Existing normal quiz modes still work.
+[ ] Correct/wrong scoring and streaks still work.
+[ ] Daily 10 still works.
+[ ] Mark Learned still works.
+[ ] All five navigation sections still work.
+[ ] Mobile quiz layout remains usable.
+[ ] Desktop panel remains usable.
+[ ] No new uncaught application errors.
+
+==================================================
+11. EXACT RELEASE ACCEPTANCE CRITERIA
+==================================================
+
+Version 3 is ready only when:
+
+1. The project builds successfully.
+
+2. All existing 209 places and V2 navigation remain.
+
+3. Existing saved progress survives the upgrade without
+   requiring manual re-entry.
+
+4. Export/import successfully round-trips all supported
+   persistent learning data.
+
+5. Invalid or cancelled imports leave progress unchanged.
+
+6. Pakistan Earth Cinema has exactly five guided steps
+   and exactly three challenge questions.
+
+7. Uninterrupted default journey playback lasts between
+   30 and 60 seconds.
+
+8. Next, Back, Pause, Resume, Exit and Replay work
+   without stale timers or overlapping animations.
+
+9. Every challenge answer is scored at most once.
+
+10. An incorrect challenge answer adds Pakistan to the
+    existing weak-country system.
+
+11. Pakistan, Japan and Fiji Locate actions correctly
+    frame their intended destinations.
+
+12. User interaction can interrupt scripted camera
+    movement without subsequent snap-back.
+
+13. At 390 x 844, essential controls and quiz options
+    are visible without being hidden by navigation.
+
+14. No new paid services, login requirements, API keys
+    or external AI requests are introduced.
+
+15. No additional country journeys or unrelated features
+    are introduced.
+
+==================================================
+12. FINAL DELIVERY REPORT
+==================================================
+
+Implement the working upgrade directly in this project.
+
+After implementation, provide a concise report containing:
+
+1. Features implemented.
+2. Files created and modified.
+3. Existing globe library and camera approach used.
+4. Existing storage format and compatibility handling.
+5. Build and type-check results.
+6. Tests actually performed and their results.
+7. Tests that require Rio's physical phone.
+8. Known limitations or remaining issues.
+
+Clearly distinguish:
+
+PASS — actually tested successfully
+FAIL — tested and failed
+NOT TESTED — could not verify
+
+Never claim a browser, device or performance test was
+completed if it was not actually performed.
+
+Fix issues discovered during implementation before
+finishing where possible.
+
+Preserve Version 2 throughout development.
+
+Build the complete scoped EarthQuest Version 3 now.

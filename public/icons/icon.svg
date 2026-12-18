@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="EarthQuest Globe Logo">
+  <defs>
+    <radialGradient id="eqSpace" cx="50%" cy="42%" r="65%">
+      <stop offset="0%" stop-color="#0d1b3e" />
+      <stop offset="70%" stop-color="#050814" />
+      <stop offset="100%" stop-color="#03050d" />
+    </radialGradient>
+    <radialGradient id="eqOcean" cx="38%" cy="32%" r="72%">
+      <stop offset="0%" stop-color="#1e4d92" />
+      <stop offset="65%" stop-color="#0e2a5c" />
+      <stop offset="100%" stop-color="#071738" />
+    </radialGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#eqSpace)" />
+  <circle cx="256" cy="256" r="158" fill="url(#eqOcean)" stroke="#38bdf8" stroke-width="10" />
+  <path
+    d="M174 188 C206 154 270 162 296 202 C318 238 362 228 378 262 C362 320 298 358 242 350 C208 345 202 302 172 280 C142 258 148 214 174 188 Z"
+    fill="#34d399"
+    opacity="0.92"
+  />
+  <path
+    d="M312 152 C336 148 362 166 368 188 C344 196 318 184 312 152 Z"
+    fill="#34d399"
+    opacity="0.78"
+  />
+  <ellipse
+    cx="256"
+    cy="256"
+    rx="208"
+    ry="72"
+    transform="rotate(-22 256 256)"
+    fill="none"
+    stroke="#7dd3fc"
+    stroke-width="10"
+    opacity="0.82"
+  />
+</svg>
